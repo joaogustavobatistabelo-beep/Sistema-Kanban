@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KanbanFlow - Gerenciador de tarefas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Identificação do sistema -->
+    <header class="cabecalho">
+        <h1>KanbanFlow</h1>
+        <p>Sistema de gerenciamento de tarefas em quadro Kanban</p>
+    </header>
+
+    <main class="conteudo">
+        <!-- Formulário (cadastro e edição) + gráfico -->
+        <section class="topo">
+            <form id="formTarefa" class="cartao-form" novalidate>
+                <h2 id="tituloFormulario">Nova tarefa</h2>
+
+                <label for="titulo">Título</label>
+                <input type="text" id="titulo" maxlength="80">
+
+                <label for="descricao">Descrição</label>
+                <textarea id="descricao" rows="3" maxlength="300"></textarea>
+
+                <div class="linha-campos">
+                    <div>
+                        <label for="prioridade">Prioridade</label>
+                        <select id="prioridade">
+                            <option value="">Selecione</option>
+                            <option value="baixa">Baixa</option>
+                            <option value="media">Média</option>
+                            <option value="alta">Alta</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="prazo">Prazo</label>
+                        <input type="date" id="prazo">
+                    </div>
+                </div>
+
+                <p id="msgFormulario" class="msg-erro" role="alert"></p>
+
+                <div class="botoes-form">
+                    <button type="submit" id="btnSalvar" class="btn btn-primario">Cadastrar tarefa</button>
+                    <button type="button" id="btnCancelarEdicao" class="btn btn-secundario" hidden>Cancelar edição</button>
+                </div>
+            </form>
+
+            <section class="painel-grafico">
+                <h2>Distribuição das tarefas</h2>
+                <div class="grafico-area">
+                    <canvas id="graficoPizza"></canvas>
+                </div>
+                <p id="msgSemTarefas" class="msg-vazio">Nenhuma tarefa cadastrada.</p>
+            </section>
+        </section>
+
+        <!-- Quadro com três colunas -->
+        <section class="quadro" aria-label="Quadro Kanban">
+            <section class="coluna coluna-a-fazer">
+                <header class="coluna-cabecalho">
+                    <h2>A fazer</h2>
+                    <span class="contador" id="contador-a-fazer">0</span>
+                </header>
+                <div class="lista" id="lista-a-fazer"></div>
+            </section>
+
+            <section class="coluna coluna-em-andamento">
+                <header class="coluna-cabecalho">
+                    <h2>Em andamento</h2>
+                    <span class="contador" id="contador-em-andamento">0</span>
+                </header>
+                <div class="lista" id="lista-em-andamento"></div>
+            </section>
+
+            <section class="coluna coluna-concluida">
+                <header class="coluna-cabecalho">
+                    <h2>Concluídas</h2>
+                    <span class="contador" id="contador-concluida">0</span>
+                </header>
+                <div class="lista" id="lista-concluida"></div>
+            </section>
+        </section>
+    </main>
+
+    <!-- Biblioteca Chart.js (versão fixa) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
